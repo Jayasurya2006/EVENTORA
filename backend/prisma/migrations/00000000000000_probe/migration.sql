@@ -1,0 +1,1 @@
+CREATE TABLE "Probe" ("id" SERIAL PRIMARY KEY);
