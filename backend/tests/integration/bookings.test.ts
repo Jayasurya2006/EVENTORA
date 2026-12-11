@@ -33,7 +33,7 @@ describe('POST /api/events/:id/book', () => {
     expect(res.body.data.booking).toMatchObject({
       tickets: 3,
       unitPriceAtBooking: '19.99',
-      totalPrice: '59.97', // 19.99 * 3 in floats = 59.970000000000006
+      totalPrice: '59.97', // exact Decimal result (floats would drift on cases like 0.1 * 3)
       status: 'CONFIRMED',
     });
     expect(res.body.data.booking.bookingReference).toMatch(/^EVT-[0-9A-Z]{10}$/);

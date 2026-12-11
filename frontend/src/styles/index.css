@@ -1,0 +1,242 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens ----------
+   Semantic tokens switch per surface: the public app is "Night" (navy + amber),
+   the admin area is "Paper" (cool light grey + deep teal). Components only use semantic names. */
+:root {
+  --bg: #0a1020;
+  --surface: #0f1830;
+  --raised: #16213f;
+  --line: #243153;
+  --fg: #efeadf;
+  --fg-dim: #b3b9ca;
+  --fg-mute: #8089a5;
+  --accent: #ffb020;
+  --accent-hover: #ffc247;
+  --accent-fg: #1a1203;
+  --success: #46d9b0;
+  --danger: #ff7a6b;
+  --danger-fg: #1a0705;
+  --scrim: rgb(5 8 18 / 0.72);
+  color-scheme: dark;
+}
+
+.theme-admin {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --raised: #eaeef3;
+  --line: #d5dbe4;
+  --fg: #0e1a2b;
+  --fg-dim: #3f4d63;
+  --fg-mute: #5b6a82;
+  --accent: #0f7b6c;
+  --accent-hover: #0c6559;
+  --accent-fg: #ffffff;
+  --success: #0f7b6c;
+  --danger: #c23b2e;
+  --danger-fg: #ffffff;
+  --scrim: rgb(14 26 43 / 0.55);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-display: 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-dim: var(--fg-dim);
+  --color-mute: var(--fg-mute);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+
+  /* Deliberately small radii: sharp surfaces, one soft radius for overlays only. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -18px rgb(0 0 0 / 0.65);
+  --shadow-pop: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+
+  --text-display: clamp(2.6rem, 6.4vw, 5.5rem);
+  --text-title: clamp(1.9rem, 3.6vw, 3rem);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    font-weight: 650;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  /* Used for the single orchestrated entrance on the landing page only. */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position-x: -200%;
+    }
+  }
+  .skeleton {
+    background: linear-gradient(100deg, var(--raised) 30%, var(--line) 50%, var(--raised) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: var(--radius-xs);
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(6px);
+    }
+  }
+  .anim-sheet {
+    animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .anim-pop {
+    animation: pop-in 0.18s ease-out;
+  }
+
+  /* ---------- Event Passport ---------- */
+  .passport {
+    position: relative;
+    display: grid;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lift);
+  }
+  @media (min-width: 48rem) {
+    .passport {
+      grid-template-columns: 1fr 15rem;
+    }
+  }
+  .passport-stub {
+    position: relative;
+    border-top: 2px dashed var(--line);
+  }
+  @media (min-width: 48rem) {
+    .passport-stub {
+      border-top: 0;
+      border-left: 2px dashed var(--line);
+    }
+  }
+  /* The two half-circles that make the stub look punched out of the ticket. */
+  .passport-stub::before,
+  .passport-stub::after {
+    content: '';
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    top: -0.8rem;
+  }
+  .passport-stub::before {
+    left: -0.8rem;
+  }
+  .passport-stub::after {
+    right: -0.8rem;
+  }
+  @media (min-width: 48rem) {
+    .passport-stub::before,
+    .passport-stub::after {
+      left: -0.8rem;
+      right: auto;
+    }
+    .passport-stub::before {
+      top: -0.8rem;
+    }
+    .passport-stub::after {
+      top: auto;
+      bottom: -0.8rem;
+    }
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .passport {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
