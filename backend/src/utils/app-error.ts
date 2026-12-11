@@ -8,6 +8,7 @@ export type ErrorCode =
   | 'CONFLICT'
   | 'INSUFFICIENT_SEATS'
   | 'EVENT_STARTED'
+  | 'ALREADY_CANCELLED'
   | 'RATE_LIMITED'
   | 'INTERNAL_ERROR';
 

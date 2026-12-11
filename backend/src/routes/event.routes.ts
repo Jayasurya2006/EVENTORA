@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { eventController } from '../controllers/event.controller';
+import { bookingController } from '../controllers/booking.controller';
+import { bookTicketsSchema } from '../validators/booking.validator';
 import { authenticate, optionalAuthenticate } from '../middleware/authenticate';
 import { authorize } from '../middleware/authorize';
 import { validate } from '../middleware/validate';
@@ -20,6 +22,9 @@ export function eventRoutes(): Router {
   router.get('/', optionalAuthenticate, validate(listEventsSchema), eventController.list);
   router.get('/search', optionalAuthenticate, validate(searchEventsSchema), eventController.list);
   router.get('/:id', validate(idParam), eventController.get);
+
+  // Any signed-in user
+  router.post('/:id/book', authenticate, validate(bookTicketsSchema), bookingController.book);
 
   // ADMIN only
   router.post('/', ...admin, validate(createEventSchema), eventController.create);
