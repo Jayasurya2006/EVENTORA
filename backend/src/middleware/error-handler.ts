@@ -12,7 +12,10 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Request validation failed',
-        details: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
+        details: err.issues.map((i) => ({
+          path: i.path.join('.').replace(/^(body|query|params)\./, ''),
+          message: i.message,
+        })),
       },
     });
     return;

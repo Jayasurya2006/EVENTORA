@@ -15,7 +15,11 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).post('/api/auth/register').send(valid);
 
     expect(res.status).toBe(201);
-    expect(res.body.data.user).toMatchObject({ fullName: 'Asha Rao', email: 'asha@example.com', role: 'USER' });
+    expect(res.body.data.user).toMatchObject({
+      fullName: 'Asha Rao',
+      email: 'asha@example.com',
+      role: 'USER',
+    });
     expect(JSON.stringify(res.body)).not.toMatch(/passwordHash|password/i);
 
     const row = await prisma.user.findUniqueOrThrow({ where: { email: 'asha@example.com' } });
@@ -24,7 +28,9 @@ describe('POST /api/auth/register', () => {
   });
 
   it('ignores a client-supplied ADMIN role (no privilege escalation)', async () => {
-    const res = await request(app).post('/api/auth/register').send({ ...valid, role: 'ADMIN' });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ ...valid, role: 'ADMIN' });
     expect(res.status).toBe(201);
     expect(res.body.data.user.role).toBe('USER');
   });
@@ -39,7 +45,9 @@ describe('POST /api/auth/register', () => {
   });
 
   it('rejects an invalid email with field details', async () => {
-    const res = await request(app).post('/api/auth/register').send({ ...valid, email: 'not-an-email' });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ ...valid, email: 'not-an-email' });
     expect(res.status).toBe(400);
     expect(res.body.error.details).toEqual(
       expect.arrayContaining([expect.objectContaining({ path: 'email' })]),
@@ -52,7 +60,9 @@ describe('POST /api/auth/register', () => {
     ['no lowercase', 'ALLUPPERCASE1'],
     ['no digit', 'NoDigitsHereAtAll'],
   ])('rejects a weak password (%s)', async (_label, password) => {
-    const res = await request(app).post('/api/auth/register').send({ ...valid, password });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ ...valid, password });
     expect(res.status).toBe(400);
     expect(res.body.error.details).toEqual(
       expect.arrayContaining([expect.objectContaining({ path: 'password' })]),
@@ -60,7 +70,9 @@ describe('POST /api/auth/register', () => {
   });
 
   it('rejects a missing name', async () => {
-    const res = await request(app).post('/api/auth/register').send({ email: valid.email, password: valid.password });
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ email: valid.email, password: valid.password });
     expect(res.status).toBe(400);
   });
 });
@@ -70,10 +82,15 @@ describe('POST /api/auth/login', () => {
 
   it('returns a signed JWT carrying user id and role', async () => {
     const user = await createUser({ email: 'login@example.com', role: 'ADMIN' });
-    const res = await request(app).post('/api/auth/login').send({ email: 'login@example.com', password: TEST_PASSWORD });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'login@example.com', password: TEST_PASSWORD });
 
     expect(res.status).toBe(200);
-    const claims = jwt.verify(res.body.data.token, process.env.JWT_SECRET as string) as jwt.JwtPayload;
+    const claims = jwt.verify(
+      res.body.data.token,
+      process.env.JWT_SECRET as string,
+    ) as jwt.JwtPayload;
     expect(claims.sub).toBe(user.id);
     expect(claims.role).toBe('ADMIN');
     expect(claims.exp).toBeGreaterThan(claims.iat as number);
@@ -83,15 +100,21 @@ describe('POST /api/auth/login', () => {
 
   it('rejects a wrong password with 401', async () => {
     await createUser({ email: 'login@example.com' });
-    const res = await request(app).post('/api/auth/login').send({ email: 'login@example.com', password: 'Wrong-pass1' });
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'login@example.com', password: 'Wrong-pass1' });
     expect(res.status).toBe(401);
     expect(res.body.error.code).toBe('INVALID_CREDENTIALS');
   });
 
   it('gives the same answer for an unknown email (no user enumeration)', async () => {
     await createUser({ email: 'login@example.com' });
-    const wrong = await request(app).post('/api/auth/login').send({ email: 'login@example.com', password: 'Wrong-pass1' });
-    const unknown = await request(app).post('/api/auth/login').send({ email: 'ghost@example.com', password: 'Wrong-pass1' });
+    const wrong = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'login@example.com', password: 'Wrong-pass1' });
+    const unknown = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'ghost@example.com', password: 'Wrong-pass1' });
     expect(unknown.status).toBe(401);
     expect(unknown.body.error.message).toBe(wrong.body.error.message);
   });
@@ -118,7 +141,9 @@ describe('GET /api/auth/me (protected endpoint)', () => {
 
   it('rejects an expired token with TOKEN_EXPIRED', async () => {
     const user = await createUser();
-    const res = await request(app).get('/api/auth/me').set(bearer(tokenFor(user, -5)));
+    const res = await request(app)
+      .get('/api/auth/me')
+      .set(bearer(tokenFor(user, -5)));
     expect(res.status).toBe(401);
     expect(res.body.error.code).toBe('TOKEN_EXPIRED');
   });
@@ -133,7 +158,9 @@ describe('GET /api/auth/me (protected endpoint)', () => {
 
   it('returns the current user for a valid token', async () => {
     const user = await createUser({ email: 'me@example.com' });
-    const res = await request(app).get('/api/auth/me').set(bearer(tokenFor(user)));
+    const res = await request(app)
+      .get('/api/auth/me')
+      .set(bearer(tokenFor(user)));
     expect(res.status).toBe(200);
     expect(res.body.data.user).toMatchObject({ id: user.id, email: 'me@example.com' });
   });
@@ -144,7 +171,9 @@ describe('auth rate limiting', () => {
     const limited = createApp({ authRateLimit: { windowMs: 60_000, max: 3 } });
     let last = 0;
     for (let i = 0; i < 5; i++) {
-      last = (await request(limited).post('/api/auth/login').send({ email: 'a@b.co', password: 'x' })).status;
+      last = (
+        await request(limited).post('/api/auth/login').send({ email: 'a@b.co', password: 'x' })
+      ).status;
     }
     expect(last).toBe(429);
   });

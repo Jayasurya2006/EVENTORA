@@ -8,7 +8,9 @@ describe('jwt utils', () => {
   });
 
   it('rejects a token signed with a different secret', () => {
-    const forged = jwt.sign({ role: 'ADMIN' }, 'some-other-secret-some-other-secret-12', { subject: 'u-1' });
+    const forged = jwt.sign({ role: 'ADMIN' }, 'some-other-secret-some-other-secret-12', {
+      subject: 'u-1',
+    });
     expect(() => verifyToken(forged)).toThrow(expect.objectContaining({ status: 401 }));
   });
 

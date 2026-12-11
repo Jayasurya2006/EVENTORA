@@ -8,12 +8,19 @@ import { sendSuccess } from './utils/api-response';
 import { notFound } from './middleware/not-found';
 import { errorHandler } from './middleware/error-handler';
 import { AppError } from './utils/app-error';
+import rateLimit from 'express-rate-limit';
+import { authRoutes } from './routes/auth.routes';
 
-export function createApp(): Express {
+export interface AppOptions {
+  authRateLimit?: { windowMs: number; max: number };
+}
+
+export function createApp(options: AppOptions = {}): Express {
   const app = express();
   const { corsOrigins } = env();
 
   app.disable('x-powered-by');
+  if (env().NODE_ENV === 'production') app.set('trust proxy', 1); // behind Render/Vercel proxies
   app.use(helmet());
   app.use(
     cors({
@@ -32,6 +39,16 @@ export function createApp(): Express {
   app.get('/api/health', (_req, res) => {
     sendSuccess(res, { status: 'ok', uptime: process.uptime() });
   });
+
+  const authLimiter = rateLimit({
+    windowMs: options.authRateLimit?.windowMs ?? 15 * 60 * 1000,
+    limit: options.authRateLimit?.max ?? env().AUTH_RATE_LIMIT_MAX,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req, _res, next) =>
+      next(new AppError(429, 'RATE_LIMITED', 'Too many attempts. Please try again later.')),
+  });
+  app.use('/api/auth', authRoutes(authLimiter));
 
   app.use(notFound);
   app.use(errorHandler);

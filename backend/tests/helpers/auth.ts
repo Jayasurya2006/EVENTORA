@@ -4,7 +4,9 @@ import { prisma } from './db';
 
 export const TEST_PASSWORD = 'Str0ngPassw0rd!';
 
-export async function createUser(opts: { email?: string; role?: 'USER' | 'ADMIN'; fullName?: string } = {}) {
+export async function createUser(
+  opts: { email?: string; role?: 'USER' | 'ADMIN'; fullName?: string } = {},
+) {
   return prisma.user.create({
     data: {
       fullName: opts.fullName ?? 'Test Person',
@@ -15,7 +17,10 @@ export async function createUser(opts: { email?: string; role?: 'USER' | 'ADMIN'
   });
 }
 
-export function tokenFor(user: { id: string; role: string }, expiresIn: jwt.SignOptions['expiresIn'] = '1h') {
+export function tokenFor(
+  user: { id: string; role: string },
+  expiresIn: jwt.SignOptions['expiresIn'] = '1h',
+) {
   return jwt.sign({ role: user.role }, process.env.JWT_SECRET as string, {
     subject: user.id,
     expiresIn,
