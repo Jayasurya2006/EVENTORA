@@ -22,3 +22,16 @@ export async function authenticate(
     next(err);
   }
 }
+
+/** Like `authenticate`, but anonymous (or bad-token) requests simply continue without req.user. */
+export async function optionalAuthenticate(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  if (!req.headers.authorization) return next();
+  await authenticate(req, res, (err?: unknown) => {
+    if (err) req.user = undefined;
+    next();
+  });
+}

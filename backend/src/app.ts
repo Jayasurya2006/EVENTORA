@@ -10,6 +10,7 @@ import { errorHandler } from './middleware/error-handler';
 import { AppError } from './utils/app-error';
 import rateLimit from 'express-rate-limit';
 import { authRoutes } from './routes/auth.routes';
+import { eventRoutes } from './routes/event.routes';
 
 export interface AppOptions {
   authRateLimit?: { windowMs: number; max: number };
@@ -49,6 +50,8 @@ export function createApp(options: AppOptions = {}): Express {
       next(new AppError(429, 'RATE_LIMITED', 'Too many attempts. Please try again later.')),
   });
   app.use('/api/auth', authRoutes(authLimiter));
+
+  app.use('/api/events', eventRoutes());
 
   app.use(notFound);
   app.use(errorHandler);
