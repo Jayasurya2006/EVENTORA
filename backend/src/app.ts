@@ -12,6 +12,7 @@ import rateLimit from 'express-rate-limit';
 import { authRoutes } from './routes/auth.routes';
 import { eventRoutes } from './routes/event.routes';
 import { bookingRoutes } from './routes/booking.routes';
+import { adminRoutes } from './routes/admin.routes';
 
 export interface AppOptions {
   authRateLimit?: { windowMs: number; max: number };
@@ -54,6 +55,7 @@ export function createApp(options: AppOptions = {}): Express {
 
   app.use('/api/events', eventRoutes());
   app.use('/api/bookings', bookingRoutes());
+  app.use('/api/admin', adminRoutes());
 
   app.use(notFound);
   app.use(errorHandler);
