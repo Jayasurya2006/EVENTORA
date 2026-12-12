@@ -1,8 +1,8 @@
-\# AI Usage Disclosure — EVENTORA
+## AI Usage Disclosure — EVENTORA
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -14,39 +14,39 @@ The tools helped accelerate development, troubleshoot technical issues, review i
 
 
 
-\## AI Tools Used
+## AI Tools Used
 
 
 
-\- \*\*Claude (Anthropic):\*\* Assisted extensively with application architecture, implementation, code generation, debugging, testing approaches, and project documentation.
+- **Claude (Anthropic):** Assisted extensively with application architecture, implementation, code generation, debugging, testing approaches, and project documentation.
 
-\- \*\*ChatGPT (OpenAI):\*\* Assisted with technical explanations, deployment troubleshooting, database configuration, Git operations, and understanding project implementation.
-
-
-
-\## Areas Where AI Assistance Was Used
+- **ChatGPT (OpenAI):** Assisted with technical explanations, deployment troubleshooting, database configuration, Git operations, and understanding project implementation.
 
 
 
-1\. Project architecture and requirement breakdown.
-
-2\. Backend API implementation and database integration.
-
-3\. Frontend components and user interface development.
-
-4\. Authentication, authorization, and booking workflows.
-
-5\. Database schema and transactional booking logic.
-
-6\. Automated testing and debugging.
-
-7\. Deployment configuration and production troubleshooting.
-
-8\. README preparation and technical documentation.
+## Areas Where AI Assistance Was Used
 
 
 
-\## My Contribution and Responsibility
+1. Project architecture and requirement breakdown.
+
+2. Backend API implementation and database integration.
+
+3. Frontend components and user interface development.
+
+4. Authentication, authorization, and booking workflows.
+
+5. Database schema and transactional booking logic.
+
+6. Automated testing and debugging.
+
+7. Deployment configuration and production troubleshooting.
+
+8. README preparation and technical documentation.
+
+
+
+## My Contribution and Responsibility
 
 
 
@@ -62,7 +62,7 @@ I reviewed and tested the application in the local and production environments a
 
 
 
-\## Verification and Accountability
+## Verification and Accountability
 
 
 
