@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Run API (backend)", "type": "npm", "script": "dev", "path": "backend", "isBackground": true, "problemMatcher": [] },
+    { "label": "Run web (frontend)", "type": "npm", "script": "dev", "path": "frontend", "isBackground": true, "problemMatcher": [] },
+    { "label": "Run both", "dependsOn": ["Run API (backend)", "Run web (frontend)"], "problemMatcher": [] },
+    { "label": "Backend tests", "type": "npm", "script": "test", "path": "backend", "problemMatcher": [] },
+    { "label": "Frontend tests", "type": "npm", "script": "test", "path": "frontend", "problemMatcher": [] }
+  ]
+}

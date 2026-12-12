@@ -41,7 +41,7 @@ export function BookingRow({
           <Button
             variant="ghost"
             size="sm"
-            className="text-danger hover:text-danger"
+            className="text-danger! hover:text-danger!"
             onClick={() => onCancel(booking)}
           >
             Cancel booking

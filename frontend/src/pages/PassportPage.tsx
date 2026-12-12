@@ -71,7 +71,7 @@ export function PassportPage() {
         {booking.canCancel && (
           <Button
             variant="ghost"
-            className="text-danger hover:text-danger"
+            className="text-danger! hover:text-danger!"
             onClick={() => setConfirming(true)}
           >
             Cancel booking

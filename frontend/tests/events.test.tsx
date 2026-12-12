@@ -56,6 +56,23 @@ describe('EventsPage', () => {
     expect(screen.getByRole('button', { name: 'Sports' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('does not lose a clicked filter when a pending search is applied afterwards (regression)', async () => {
+    list.mockResolvedValue({ events: [makeEvent()], pagination: pagination(1) });
+    show();
+    await screen.findByRole('link', { name: /Midnight Jazz/ });
+    await userEvent.type(screen.getByLabelText('Search events or venues'), 'rock');
+    await userEvent.click(screen.getByRole('button', { name: 'Sports' })); // before the debounce fires
+    await waitFor(
+      () =>
+        expect(list).toHaveBeenLastCalledWith(
+          expect.objectContaining({ q: 'rock', category: 'Sports' }),
+        ),
+      { timeout: 2500 },
+    );
+    expect(screen.getByTestId('location')).toHaveTextContent(/category=Sports/);
+    expect(screen.getByTestId('location')).toHaveTextContent(/q=rock/);
+  });
+
   it('reads filters from the URL, including date and price range', async () => {
     list.mockResolvedValue({ events: [makeEvent()], pagination: pagination(1) });
     show('/events?date=2027-03-01&minPrice=100&maxPrice=900&sortBy=ticketPrice&order=desc');

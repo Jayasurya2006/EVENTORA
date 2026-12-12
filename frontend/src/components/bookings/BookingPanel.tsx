@@ -24,7 +24,9 @@ export function BookingPanel({ event }: { event: EventItem }) {
   const max = Math.max(1, Math.min(MAX_PER_BOOKING, event.availableSeats));
 
   // If other people book while this page is open, never leave the stepper above what is left.
-  useEffect(() => setTickets((t) => Math.min(t, max)), [max]);
+  useEffect(() => {
+    setTickets((t) => Math.min(t, max));
+  }, [max]);
 
   const total = formatMinorUnits(multiplyPrice(event.ticketPrice, tickets));
   const free = toMinorUnits(event.ticketPrice) === 0;

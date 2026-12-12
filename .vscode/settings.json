@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.eol": "\n",
+  "eslint.workingDirectories": [{ "directory": "backend" }, { "directory": "frontend" }],
+  "tailwindCSS.experimental.classRegex": [["buttonClasses\\(([^)]*)\\)", "'([^']*)'"]]
+}

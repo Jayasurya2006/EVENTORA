@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, SearchX } from 'lucide-react';
 import { useEvents } from '../hooks/useEvents';
@@ -37,26 +37,30 @@ export function EventsPage() {
     useEvents(filters);
 
   // The URL is the source of truth, so filtered views are shareable and survive refresh.
-  const update = (patch: Partial<EventFilters>) =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        for (const [k, v] of Object.entries(patch)) {
-          if (
-            v === undefined ||
-            v === '' ||
-            (k === 'order' && v === 'asc') ||
-            (k === 'sortBy' && v === 'eventDateTime')
-          )
-            next.delete(k);
-          else next.set(k, String(v));
-        }
-        if (!('page' in patch)) next.delete('page');
-        return next;
-      },
-      { replace: true },
-    );
-  const reset = () => setParams({}, { replace: true });
+  // react-router's functional setSearchParams is NOT queued like setState, and the debounced
+  // inputs call this later from older renders, so always build from the latest params via a ref.
+  const latest = useRef(params);
+  latest.current = params;
+  const update = (patch: Partial<EventFilters>) => {
+    const next = new URLSearchParams(latest.current);
+    for (const [k, v] of Object.entries(patch)) {
+      if (
+        v === undefined ||
+        v === '' ||
+        (k === 'order' && v === 'asc') ||
+        (k === 'sortBy' && v === 'eventDateTime')
+      )
+        next.delete(k);
+      else next.set(k, String(v));
+    }
+    if (!('page' in patch)) next.delete('page');
+    latest.current = next; // consecutive updates before the next render still see each other
+    setParams(next, { replace: true });
+  };
+  const reset = () => {
+    latest.current = new URLSearchParams();
+    setParams({}, { replace: true });
+  };
 
   const panel = <EventFilterPanel filters={filters} onChange={update} onReset={reset} />;
   const total = data?.pagination.totalItems ?? 0;

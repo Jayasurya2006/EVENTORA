@@ -53,6 +53,20 @@ describe('LoginPage', () => {
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/admin'));
   });
 
+  it('redirects an already signed-in admin straight to the back office (regression)', async () => {
+    renderPage(<LoginPage />, {
+      auth: makeAuth(makeUser({ role: 'ADMIN' })),
+      route: '/login',
+      path: '/login',
+    });
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/admin'));
+  });
+
+  it('redirects an already signed-in user to events', async () => {
+    renderPage(<LoginPage />, { auth: makeAuth(makeUser()), route: '/login', path: '/login' });
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/events'));
+  });
+
   it('shows the server error for wrong credentials and stays on the page', async () => {
     const auth = makeAuth(null, {
       login: jest.fn().mockRejectedValue(apiError(401, 'Invalid email or password')),

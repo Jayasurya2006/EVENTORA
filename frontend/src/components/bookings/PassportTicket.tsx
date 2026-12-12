@@ -18,7 +18,7 @@ export function PassportTicket({
   const cancelled = booking.status === 'CANCELLED';
   const facts: [string, string][] = [
     ['Date', formatLongDate(booking.event.eventDateTime)],
-    ['Doors and start', formatTime(booking.event.eventDateTime)],
+    ['Starts at', formatTime(booking.event.eventDateTime)],
     ['Venue', booking.event.venue],
     ['Admits', `${booking.tickets} ${booking.tickets === 1 ? 'person' : 'people'}`],
     ...(holderName ? ([['Booked by', holderName]] as [string, string][]) : []),

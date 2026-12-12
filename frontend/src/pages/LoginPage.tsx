@@ -18,7 +18,7 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 export function LoginPage() {
-  const { login, status } = useAuth();
+  const { login, status, isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: string } | null)?.from;
@@ -30,7 +30,9 @@ export function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  if (status === 'authenticated') return <Navigate to={from ?? '/events'} replace />;
+  // Also covers the moment right after login() succeeds, when status flips before onSubmit navigates.
+  if (status === 'authenticated')
+    return <Navigate to={from ?? (isAdmin ? '/admin' : '/events')} replace />;
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);

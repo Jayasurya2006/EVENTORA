@@ -28,7 +28,7 @@ export function ProgrammeRow({ event }: { event: EventItem }) {
           <div className="mt-1 text-xs text-mute">{formatMonthShort(event.eventDateTime)}</div>
         </div>
         <div className="min-w-0">
-          <h3 className="truncate text-base font-semibold group-hover:text-accent sm:text-lg">
+          <h3 className="line-clamp-2 text-base font-semibold group-hover:text-accent sm:text-lg">
             {event.name}
           </h3>
           <p className="truncate text-sm text-dim">

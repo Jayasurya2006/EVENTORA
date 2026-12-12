@@ -13,7 +13,9 @@ interface Props {
 function useDebounced(value: string, apply: (v: string) => void, external: string, delay = 350) {
   const [local, setLocal] = useState(value);
   // Keep the box in sync when filters are reset or changed from the URL.
-  useEffect(() => setLocal(external), [external]);
+  useEffect(() => {
+    setLocal(external);
+  }, [external]);
   useEffect(() => {
     if (local === external) return;
     const t = setTimeout(() => apply(local), delay);
