@@ -1,5 +1,9 @@
 import { Prisma } from '@prisma/client';
-import { eventRepository, isPrismaError } from '../repositories/event.repository';
+import {
+  eventRepository,
+  isPrismaError,
+  isForeignKeyConstraintError,
+} from '../repositories/event.repository';
 import { AppError } from '../utils/app-error';
 import { buildPagination } from '../utils/api-response';
 import { toEventDto } from '../utils/event-dto';
@@ -14,7 +18,11 @@ const dup = () => AppError.conflict('An event with this event code already exist
 
 async function getOrThrow(id: string) {
   const event = await eventRepository.findById(id);
-  if (!event) throw AppError.notFound('Event not found');
+
+  if (!event) {
+    throw AppError.notFound('Event not found');
+  }
+
   return event;
 }
 
@@ -33,9 +41,13 @@ export const eventService = {
         totalSeats: input.totalSeats,
         availableSeats: input.availableSeats ?? input.totalSeats,
       });
+
       return toEventDto(event);
     } catch (err) {
-      if (isPrismaError(err, 'P2002')) throw dup();
+      if (isPrismaError(err, 'P2002')) {
+        throw dup();
+      }
+
       throw err;
     }
   },
@@ -44,17 +56,28 @@ export const eventService = {
     const now = new Date();
     const and: Prisma.EventWhereInput[] = [];
 
-    if (!(query.includePast && isAdmin)) and.push({ eventDateTime: { gt: now } });
+    if (!(query.includePast && isAdmin)) {
+      and.push({ eventDateTime: { gt: now } });
+    }
+
     if (query.date) {
       const start = new Date(`${query.date}T00:00:00.000Z`);
       const end = new Date(start.getTime() + 24 * 3600 * 1000);
       and.push({ eventDateTime: { gte: start, lt: end } });
     }
-    if (query.category) and.push({ category: { equals: query.category, mode: 'insensitive' } });
-    if (query.minPrice !== undefined)
+
+    if (query.category) {
+      and.push({ category: { equals: query.category, mode: 'insensitive' } });
+    }
+
+    if (query.minPrice !== undefined) {
       and.push({ ticketPrice: { gte: new Prisma.Decimal(query.minPrice) } });
-    if (query.maxPrice !== undefined)
+    }
+
+    if (query.maxPrice !== undefined) {
       and.push({ ticketPrice: { lte: new Prisma.Decimal(query.maxPrice) } });
+    }
+
     if (query.q) {
       and.push({
         OR: [
@@ -66,12 +89,13 @@ export const eventService = {
 
     const { items, total } = await eventRepository.findPage(
       { AND: and },
-      [{ [query.sortBy]: query.order }, { id: 'asc' }], // id = stable tie-breaker for pagination
+      [{ [query.sortBy]: query.order }, { id: 'asc' }],
       (query.page - 1) * query.pageSize,
       query.pageSize,
     );
+
     return {
-      events: items.map((e) => toEventDto(e, now)),
+      events: items.map((event) => toEventDto(event, now)),
       pagination: buildPagination(query.page, query.pageSize, total),
     };
   },
@@ -83,34 +107,50 @@ export const eventService = {
   async update(id: string, input: UpdateEventInput) {
     const { totalSeats, ticketPrice, imageUrl, ...rest } = input;
     const data: Prisma.EventUpdateManyMutationInput = { ...rest };
-    if (ticketPrice !== undefined) data.ticketPrice = new Prisma.Decimal(ticketPrice);
-    if (imageUrl !== undefined) data.imageUrl = imageUrl;
+
+    if (ticketPrice !== undefined) {
+      data.ticketPrice = new Prisma.Decimal(ticketPrice);
+    }
+
+    if (imageUrl !== undefined) {
+      data.imageUrl = imageUrl;
+    }
 
     const where: Prisma.EventWhereInput = { id };
+
     if (totalSeats !== undefined) {
-      // Changing capacity shifts availability by the same delta. The guard makes the
-      // "never below already-booked seats" rule atomic, even while bookings are happening.
       const existing = await getOrThrow(id);
       const delta = totalSeats - existing.totalSeats;
+
       data.totalSeats = { increment: delta };
       data.availableSeats = { increment: delta };
-      if (delta < 0) where.availableSeats = { gte: -delta };
+
+      if (delta < 0) {
+        where.availableSeats = { gte: -delta };
+      }
     }
 
     let count: number;
+
     try {
       count = await eventRepository.updateWhere(where, data);
     } catch (err) {
-      if (isPrismaError(err, 'P2002')) throw dup();
+      if (isPrismaError(err, 'P2002')) {
+        throw dup();
+      }
+
       throw err;
     }
+
     if (count === 0) {
-      const current = await getOrThrow(id); // 404 if it vanished
+      const current = await getOrThrow(id);
       const booked = current.totalSeats - current.availableSeats;
+
       throw AppError.conflict(
         `Total seats cannot be lower than the ${booked} seats already booked`,
       );
     }
+
     return toEventDto(await getOrThrow(id));
   },
 
@@ -118,12 +158,16 @@ export const eventService = {
     try {
       await eventRepository.delete(id);
     } catch (err) {
-      if (isPrismaError(err, 'P2025')) throw AppError.notFound('Event not found');
-      if (isPrismaError(err, 'P2003')) {
+      if (isPrismaError(err, 'P2025')) {
+        throw AppError.notFound('Event not found');
+      }
+
+      if (isPrismaError(err, 'P2003') || isForeignKeyConstraintError(err)) {
         throw AppError.conflict(
           'This event has booking history and cannot be deleted. Booking records are kept for audit purposes.',
         );
       }
+
       throw err;
     }
   },
@@ -131,16 +175,22 @@ export const eventService = {
   async addSeats(id: string, { seats }: AddSeatsInput) {
     const count = await eventRepository.updateWhere(
       { id, eventDateTime: { gt: new Date() } },
-      { totalSeats: { increment: seats }, availableSeats: { increment: seats } },
+      {
+        totalSeats: { increment: seats },
+        availableSeats: { increment: seats },
+      },
     );
+
     if (count === 0) {
       await getOrThrow(id);
+
       throw new AppError(
         409,
         'EVENT_STARTED',
         'Seats cannot be added to an event that has started',
       );
     }
+
     return toEventDto(await getOrThrow(id));
   },
 };
