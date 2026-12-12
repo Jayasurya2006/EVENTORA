@@ -7,7 +7,9 @@ EVENTORA is a full-stack event ticket booking platform where people can discover
 Built for the **Incubyte Software Craftsperson Apprentice Assessment**.
 
 **Live Application:** https://eventora-gilt-gamma.vercel.app
+
 **Backend API:** https://eventora-backend-41q8.onrender.com
+
 **GitHub Repository:** https://github.com/Jayasurya2006/EVENTORA
 
 ![Landing page](screenshots/01-home.png)
