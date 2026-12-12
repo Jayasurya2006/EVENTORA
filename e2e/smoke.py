@@ -1,10 +1,11 @@
 """Optional browser smoke test (Python Playwright). See e2e/README.md.
 Requires the API (4000) and web app (5173) running on a seeded database.
 Admin credentials come from environment variables - nothing is hard-coded."""
-import os, re, json, urllib.request, sys
+import os, re, json, secrets, urllib.request, sys
 from playwright.sync_api import sync_playwright, expect
 
 BASE = "http://localhost:5173"
+DEMO_PW = "Aa1-" + secrets.token_urlsafe(9)  # throwaway, generated per run
 OUT = os.environ.get("SCREENSHOT_DIR", "./screenshots")
 results = []
 def step(name, fn):
@@ -46,7 +47,7 @@ with sync_playwright() as p:
     def register():
         page.goto(BASE + "/register")
         page.get_by_label("Full name").fill("Asha Rao"); page.get_by_label("Email").fill(f"asha.{int(__import__('time').time())}@example.com")
-        page.get_by_label("Password", exact=True).fill("Placeholder-Passw0rd1"); page.get_by_label("Confirm password").fill("Placeholder-Passw0rd1")
+        page.get_by_label("Password", exact=True).fill(DEMO_PW); page.get_by_label("Confirm password").fill(DEMO_PW)
         page.screenshot(path=f"{OUT}/03-register.png")
         page.get_by_role("button", name="Create account").click()
         expect(page).to_have_url(re.compile("/events"), timeout=8000)
