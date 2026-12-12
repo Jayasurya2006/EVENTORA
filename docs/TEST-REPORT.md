@@ -56,3 +56,16 @@ on Ubuntu 24.04, Node v22.23.5, PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
 - **`prisma migrate deploy` / `migrate dev` with Prisma's native engine** could not run in the build sandbox (engine download blocked). The same migration SQL was applied by the test harness and by `psql`; the real CLI path is exercised by the CI workflow and by your first setup.
 - The **GitHub Actions workflow** has not been executed (no GitHub access here).
 - **Deployment** to Render/Vercel was not performed.
+
+## Subsequent verification — 12 December 2026
+
+The original clean-install test report above records the environment and limitations of that test run. The following checks were performed subsequently on the actual development and deployment environments:
+
+- **Windows 11:** Project setup and local application execution verified using PowerShell and VS Code.
+- **PostgreSQL:** Local database configuration, migrations, seeding and application integration verified.
+- **Production database:** Neon PostgreSQL configured and event data synchronised successfully.
+- **Backend deployment:** Render deployment completed; health endpoint verified successfully.
+- **Frontend deployment:** Vercel deployment completed; live application, registration, login, event browsing and admin functionality manually verified.
+- **Production integration:** Frontend-to-backend communication and event images verified on the deployed application.
+
+These subsequent checks supplement, rather than replace, the original clean-install test results.
