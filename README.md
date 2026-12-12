@@ -185,9 +185,9 @@ All commands are PowerShell (the VS Code integrated terminal on Windows 11 uses 
 Check: `node -v`, `npm -v`, `git --version`.
 
 ### 11.2 Open the project
-Unzip `EVENTORA-Complete-Project.zip`, then:
+Right-click `EVENTORA-Complete-Project.zip` and choose *Extract All*. You get a folder `EVENTORA-Complete-Project` that contains `backend`, `frontend` and `docs`. Then:
 ```powershell
-cd path\to\EVENTORA-Complete-Project   # the folder that contains backend\ and frontend\
+cd path\to\EVENTORA-Complete-Project
 code .
 ```
 Accept the "install recommended extensions" prompt.
@@ -286,26 +286,26 @@ Also: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run buil
 **Backend: test-first (red, green, refactor).** For each feature the tests were written and committed first, run to show them failing, then the minimum code was written to make them pass:
 
 ```
-3c1c614 chore: initialize TypeScript Express backend tooling
-7a2628a test: add health and not-found endpoint tests (red)
-6a81fcd feat: add Express app with health check, error envelope, helmet and CORS allowlist
-8e3b1b1 feat: add Prisma schema, initial migration and CHECK constraints
-ec8e866 feat: wire Prisma client with pg adapter; database integrity tests pass
-9b8e835 test: add auth, JWT, password and authorization tests (red)
-090111c feat: implement registration, login, JWT auth and role authorization
-e940eba test: add event management, search, filter and pagination tests (red)
-00e3437 feat: implement event management with search, filters, pagination and seat guards
-f1ddfa0 test: add booking, cancellation and concurrency tests (red)
-aaa9812 feat: implement transactional booking, cancellation and booking history
-4e0a8a5 test: add admin statistics tests (red)
-95b38c8 feat: add per-event statistics and admin overview endpoints
-c598f42 test: add seed script tests (red)
-ddbd149 feat: add idempotent seed script for admin and sample events
+8ad49e0 chore: initialize TypeScript Express backend tooling
+74d635d test: add health and not-found endpoint tests (red)
+7521746 feat: add Express app with health check, error envelope, helmet and CORS allowlist
+8e3307f feat: add Prisma schema, initial migration and CHECK constraints
+e21fe2e feat: wire Prisma client with pg adapter; database integrity tests pass
+466ad01 test: add auth, JWT, password and authorization tests (red)
+a299f2a feat: implement registration, login, JWT auth and role authorization
+0ac4c2a test: add event management, search, filter and pagination tests (red)
+7799a07 feat: implement event management with search, filters, pagination and seat guards
+fe3df0f test: add booking, cancellation and concurrency tests (red)
+4ca1ecf feat: implement transactional booking, cancellation and booking history
+85a34c8 test: add admin statistics tests (red)
+25e82c2 feat: add per-event statistics and admin overview endpoints
+1b2fe52 test: add seed script tests (red)
+43cf3a1 feat: add idempotent seed script for admin and sample events
 ```
 Example from the booking phase: 29 of 30 booking/concurrency tests failed (red) before any booking code existed; after implementation all 116 then-existing tests passed (green). As a **mutation check** I deleted the `availableSeats >= tickets` guard from the booking query; 4 of the 5 concurrency tests then failed, proving they genuinely detect overselling. The guard was restored.
 
 **Honest caveats:**
-- The database-integrity tests were committed together with the schema (`8e3b1b1`), so that pair is not a separate red commit. (Tests were still written before the Prisma client wiring that makes them pass.)
+- The database-integrity tests were committed together with the schema (`8e3307f`), so that pair is not a separate red commit. (Tests were still written before the Prisma client wiring that makes them pass.)
 - **Frontend tests were written after the components**, not test-first. They were then used to find real problems; the browser run exposed three bugs the unit tests could not (an effect returning a non-function, a React Router search-param race, and an admin post-login redirect race). Regression tests were added for the latter two.
 - The history was authored in one AI-assisted session; the commits are real but were all created by that session. Add your own commits for your own changes.
 
