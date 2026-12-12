@@ -1,12 +1,9 @@
-# prompts/
+## AI Conversation Exports
 
-The assessment asks for the **complete AI conversation exports** here.
+The Incubyte assessment requests complete AI conversation exports in this folder.
 
-This folder is intentionally empty of conversation content: the project was produced in a single AI-assisted
-session, but a summary is not an export, and exports cannot be invented or recreated after the fact. Please
-add the real exports yourself:
+I used Claude (Anthropic) and ChatGPT (OpenAI) during the development of EVENTORA for architecture guidance, implementation assistance, debugging, testing and documentation.
 
-1. Open the conversation(s) you used with the AI tool.
-2. Export or copy them in full (for claude.ai: *Settings > Privacy > Export data*, or copy the chat text).
-3. Save them here, for example `01-claude-build-session.md`, unedited.
-4. Mention every tool you used in the "My AI usage" section of the root `README.md`.
+This folder currently does not contain the original conversation exports. I have not recreated or fabricated any conversations. The `AI-USAGE.md` and the "My AI Usage" section in the root `README.md` provide a summary of how AI tools were used, but they are not substitutes for complete conversation exports.
+
+If the original conversations can be retrieved, their genuine exports will be added here without alteration.
