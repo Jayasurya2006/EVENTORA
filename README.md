@@ -12,7 +12,7 @@ Built for the **Incubyte Software Craftsperson Apprentice Assessment**.
 
 **GitHub Repository:** https://github.com/Jayasurya2006/EVENTORA
 
-![Landing page](screenshots/01-home.png)
+![Landing page](Eventora%20SS/Upcoming%20events.png)
 
 ---
 
@@ -56,8 +56,7 @@ EVENTORA is designed to make event discovery and ticket booking simple, transpar
 | `backend/` | Node.js, TypeScript, Express REST API, Prisma ORM and PostgreSQL |
 | `frontend/` | React, TypeScript, Vite and Tailwind CSS single-page application |
 | `docs/` | OpenAPI specification and test report |
-| `e2e/` | Browser-based smoke testing |
-| `prompts/` | AI conversation exports and development references |
+| `prompts/` | AI development prompts and usage references; original conversation exports are not included |
 | `.github/workflows/ci.yml` | GitHub Actions CI pipeline |
 
 The application supports two primary roles:
@@ -306,9 +305,8 @@ EVENTORA/
 │   ├── openapi.yaml
 │   └── TEST-REPORT.md
 │
-├── e2e/
 ├── prompts/
-├── screenshots/
+├── Eventora SS/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
@@ -933,24 +931,33 @@ JWT tokens are currently stored in `localStorage`. This is a known trade-off bec
 
 ## 21. Screenshots
 
-The repository includes screenshots of the application's main workflows.
+The repository includes screenshots of EVENTORA's main user, booking, mobile and admin workflows.
 
 | Screenshot | Description |
 |---|---|
-| `screenshots/01-home.png` | Landing page |
-| `screenshots/02-discover.png` | Event discovery and filters |
-| `screenshots/03-register.png` | User registration |
-| `screenshots/04-event-details.png` | Event details and booking |
-| `screenshots/05-event-passport.png` | Event Passport |
-| `screenshots/06-my-tickets.png` | Booking history |
-| `screenshots/07-cancel-confirm.png` | Cancellation confirmation |
-| `screenshots/08-mobile-home.png` | Mobile landing page |
-| `screenshots/09-mobile-filters.png` | Mobile filter interface |
-| `screenshots/10-mobile-details.png` | Mobile event page |
-| `screenshots/11-admin-overview.png` | Admin dashboard |
-| `screenshots/12-admin-events.png` | Event management |
-| `screenshots/13-admin-create-event.png` | Event creation |
+| `Eventora SS/Booking seats.png` | Ticket seat selection and booking |
+| `Eventora SS/Cancelled ticket.png` | Cancelled ticket |
+| `Eventora SS/Create Account.png` | User registration |
+| `Eventora SS/Create event details - Admin.png` | Admin event details |
+| `Eventora SS/Create New event - Admin.png` | Admin event creation |
+| `Eventora SS/Dashboard.png` | User dashboard |
+| `Eventora SS/Edit event details - Admin.png` | Admin event editing |
+| `Eventora SS/Event recommendation.png` | Event recommendations |
+| `Eventora SS/Filter.png` | Event filtering |
+| `Eventora SS/Mobile Dashboard.png` | Mobile dashboard |
+| `Eventora SS/Mobile Event details.png` | Mobile event details |
+| `Eventora SS/Mobile Filters.png` | Mobile filters |
+| `Eventora SS/My Tickets.png` | User booking history |
+| `Eventora SS/Overview - Admin.png` | Admin overview |
+| `Eventora SS/Revenue graph - Admin.png` | Admin revenue analytics |
+| `Eventora SS/Sample Booking.png` | Sample booking |
+| `Eventora SS/Sample event pass.png` | Event Passport |
+| `Eventora SS/Theme of the event.png` | Event theme |
+| `Eventora SS/Ticket cancellation.png` | Ticket cancellation |
+| `Eventora SS/Upcoming events.png` | Upcoming events |
+| `Eventora SS/User sign in.png` | User login |
 
+---
 ---
 
 ## 22. Known Limitations
