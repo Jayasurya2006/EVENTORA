@@ -96,7 +96,7 @@ Users can view and print their tickets. When a booking is cancelled, its status 
 
 The application uses two distinct visual themes.
 
-**Public application – Night Theme**
+**Public application â€“ Night Theme**
 
 - Navy background: `#0A1020`
 - Bone-coloured text.
@@ -104,7 +104,7 @@ The application uses two distinct visual themes.
 - Sora headings.
 - DM Sans body text.
 
-**Admin application – Paper Theme**
+**Admin application â€“ Paper Theme**
 
 - Cool, light surfaces.
 - Deep navy navigation rail.
@@ -257,62 +257,62 @@ A consistent JSON response structure is used for successful responses and errors
 
 ```text
 EVENTORA/
-├── backend/
-│   ├── prisma/
-│   │   ├── schema.prisma
-│   │   ├── migrations/
-│   │   └── seed.ts
-│   ├── scripts/
-│   │   └── create-databases.sql
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   ├── routes/
-│   │   ├── middleware/
-│   │   ├── validators/
-│   │   ├── utils/
-│   │   ├── types/
-│   │   ├── app.ts
-│   │   └── server.ts
-│   └── tests/
-│       ├── unit/
-│       ├── integration/
-│       └── helpers/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── common/
-│   │   │   ├── layout/
-│   │   │   ├── events/
-│   │   │   ├── bookings/
-│   │   │   └── admin/
-│   │   ├── pages/
-│   │   ├── layouts/
-│   │   ├── routes/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── types/
-│   │   ├── utils/
-│   │   ├── styles/
-│   │   └── main.tsx
-│   └── tests/
-│
-├── docs/
-│   ├── openapi.yaml
-│   └── TEST-REPORT.md
-│
-├── prompts/
-├── Eventora SS/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── .vscode/
-├── package.json
-└── README.md
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ prisma/
+â”‚   â”‚   â”œâ”€â”€ schema.prisma
+â”‚   â”‚   â”œâ”€â”€ migrations/
+â”‚   â”‚   â””â”€â”€ seed.ts
+â”‚   â”œâ”€â”€ scripts/
+â”‚   â”‚   â””â”€â”€ create-databases.sql
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ config/
+â”‚   â”‚   â”œâ”€â”€ controllers/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”œâ”€â”€ repositories/
+â”‚   â”‚   â”œâ”€â”€ routes/
+â”‚   â”‚   â”œâ”€â”€ middleware/
+â”‚   â”‚   â”œâ”€â”€ validators/
+â”‚   â”‚   â”œâ”€â”€ utils/
+â”‚   â”‚   â”œâ”€â”€ types/
+â”‚   â”‚   â”œâ”€â”€ app.ts
+â”‚   â”‚   â””â”€â”€ server.ts
+â”‚   â””â”€â”€ tests/
+â”‚       â”œâ”€â”€ unit/
+â”‚       â”œâ”€â”€ integration/
+â”‚       â””â”€â”€ helpers/
+â”‚
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”‚   â”œâ”€â”€ common/
+â”‚   â”‚   â”‚   â”œâ”€â”€ layout/
+â”‚   â”‚   â”‚   â”œâ”€â”€ events/
+â”‚   â”‚   â”‚   â”œâ”€â”€ bookings/
+â”‚   â”‚   â”‚   â””â”€â”€ admin/
+â”‚   â”‚   â”œâ”€â”€ pages/
+â”‚   â”‚   â”œâ”€â”€ layouts/
+â”‚   â”‚   â”œâ”€â”€ routes/
+â”‚   â”‚   â”œâ”€â”€ context/
+â”‚   â”‚   â”œâ”€â”€ hooks/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”œâ”€â”€ types/
+â”‚   â”‚   â”œâ”€â”€ utils/
+â”‚   â”‚   â”œâ”€â”€ styles/
+â”‚   â”‚   â””â”€â”€ main.tsx
+â”‚   â””â”€â”€ tests/
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ openapi.yaml
+â”‚   â””â”€â”€ TEST-REPORT.md
+â”‚
+â”œâ”€â”€ prompts/
+â”œâ”€â”€ Screenshots/
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”‚       â””â”€â”€ ci.yml
+â”œâ”€â”€ .vscode/
+â”œâ”€â”€ package.json
+â””â”€â”€ README.md
 ```
 
 ---
@@ -453,16 +453,16 @@ The API uses consistent response envelopes.
 
 Important HTTP status codes:
 
-- `200` – Successful request.
-- `201` – Resource created.
-- `204` – Successful deletion.
-- `400` – Validation failure.
-- `401` – Missing, invalid or expired authentication.
-- `403` – Insufficient permissions.
-- `404` – Resource not found.
-- `409` – Business conflict, such as insufficient seats or duplicate booking state.
-- `429` – Rate limit exceeded.
-- `500` – Internal server error.
+- `200` â€“ Successful request.
+- `201` â€“ Resource created.
+- `204` â€“ Successful deletion.
+- `400` â€“ Validation failure.
+- `401` â€“ Missing, invalid or expired authentication.
+- `403` â€“ Insufficient permissions.
+- `404` â€“ Resource not found.
+- `409` â€“ Business conflict, such as insufficient seats or duplicate booking state.
+- `429` â€“ Rate limit exceeded.
+- `500` â€“ Internal server error.
 
 Validation failures consistently use HTTP `400`; the application does not use `422`.
 
@@ -663,14 +663,14 @@ No additional frontend environment file is required for the standard local setup
 
 Use two terminals.
 
-**Terminal 1 – Backend**
+**Terminal 1 â€“ Backend**
 
 ```powershell
 cd backend
 npm run dev
 ```
 
-**Terminal 2 – Frontend**
+**Terminal 2 â€“ Frontend**
 
 ```powershell
 cd frontend
@@ -935,27 +935,27 @@ The repository includes screenshots of EVENTORA's main user, booking, mobile and
 
 | Screenshot | Description |
 |---|---|
-| `Eventora SS/Booking seats.png` | Ticket seat selection and booking |
-| `Eventora SS/Cancelled ticket.png` | Cancelled ticket |
-| `Eventora SS/Create Account.png` | User registration |
-| `Eventora SS/Create event details - Admin.png` | Admin event details |
-| `Eventora SS/Create New event - Admin.png` | Admin event creation |
-| `Eventora SS/Dashboard.png` | User dashboard |
-| `Eventora SS/Edit event details - Admin.png` | Admin event editing |
-| `Eventora SS/Event recommendation.png` | Event recommendations |
-| `Eventora SS/Filter.png` | Event filtering |
-| `Eventora SS/Mobile Dashboard.png` | Mobile dashboard |
-| `Eventora SS/Mobile Event details.png` | Mobile event details |
-| `Eventora SS/Mobile Filters.png` | Mobile filters |
-| `Eventora SS/My Tickets.png` | User booking history |
-| `Eventora SS/Overview - Admin.png` | Admin overview |
-| `Eventora SS/Revenue graph - Admin.png` | Admin revenue analytics |
-| `Eventora SS/Sample Booking.png` | Sample booking |
-| `Eventora SS/Sample event pass.png` | Event Passport |
-| `Eventora SS/Theme of the event.png` | Event theme |
-| `Eventora SS/Ticket cancellation.png` | Ticket cancellation |
-| `Eventora SS/Upcoming events.png` | Upcoming events |
-| `Eventora SS/User sign in.png` | User login |
+| `Screenshots/Booking seats.png` | Ticket seat selection and booking |
+| `Screenshots/Cancelled ticket.png` | Cancelled ticket |
+| `Screenshots/Create Account.png` | User registration |
+| `Screenshots/Create event details - Admin.png` | Admin event details |
+| `Screenshots/Create New event - Admin.png` | Admin event creation |
+| `Screenshots/Dashboard.png` | User dashboard |
+| `Screenshots/Edit event details - Admin.png` | Admin event editing |
+| `Screenshots/Event recommendation.png` | Event recommendations |
+| `Screenshots/Filter.png` | Event filtering |
+| `Screenshots/Mobile Dashboard.png` | Mobile dashboard |
+| `Screenshots/Mobile Event details.png` | Mobile event details |
+| `Screenshots/Mobile Filters.png` | Mobile filters |
+| `Screenshots/My Tickets.png` | User booking history |
+| `Screenshots/Overview - Admin.png` | Admin overview |
+| `Screenshots/Revenue graph - Admin.png` | Admin revenue analytics |
+| `Screenshots/Sample Booking.png` | Sample booking |
+| `Screenshots/Sample event pass.png` | Event Passport |
+| `Screenshots/Theme of the event.png` | Event theme |
+| `Screenshots/Ticket cancellation.png` | Ticket cancellation |
+| `Screenshots/Upcoming events.png` | Upcoming events |
+| `Screenshots/User sign in.png` | User login |
 
 ---
 ---
@@ -1074,7 +1074,7 @@ I learned the importance of:
 
 ### Final Note
 
-AI assistance played a significant role in helping me complete EVENTORA within a challenging timeline. However, the tools were used to support my development process, learning, debugging and problem-solving — not to replace my responsibility as the developer.
+AI assistance played a significant role in helping me complete EVENTORA within a challenging timeline. However, the tools were used to support my development process, learning, debugging and problem-solving â€” not to replace my responsibility as the developer.
 
 This project was also a learning experience in using AI responsibly and efficiently while maintaining ownership of the final result.
 
@@ -1111,7 +1111,7 @@ EVENTORA is deployed using three services.
 | Backend | Render | https://eventora-backend-41q8.onrender.com |
 | Database | Neon | Managed PostgreSQL |
 
-### Database – Neon
+### Database â€“ Neon
 
 - Created a managed PostgreSQL database using Neon.
 - Configured the production database connection through the Render environment.
@@ -1119,7 +1119,7 @@ EVENTORA is deployed using three services.
 - Executed the seed script.
 - Verified database connectivity through the deployed API.
 
-### Backend – Render
+### Backend â€“ Render
 
 **Service:** `eventora-backend`
 
@@ -1157,7 +1157,7 @@ LOG_LEVEL=info
 
 The initial administrator credentials are configured through deployment environment variables and are not committed to the repository.
 
-### Frontend – Vercel
+### Frontend â€“ Vercel
 
 **Project:** `eventora`
 
