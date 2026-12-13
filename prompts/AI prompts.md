@@ -5370,7 +5370,7 @@ We prevent ticket overselling using an atomic conditional database update, and w
 
 That's the heart of EVENTORA's booking system, bro. 💪
 
-##---
+
 
 ## AI Tools Used During EVENTORA Development – Additional Note
 
